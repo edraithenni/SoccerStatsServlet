@@ -1,0 +1,44 @@
+.root {
+    -fx-font-family: "Arial";
+    -fx-base: #1e1f22;
+    -fx-background: #1e1f22;
+    -fx-text-fill: #e8e6e3;
+}
+
+.app {
+    -fx-background-color: #1e1f22;
+}
+
+.title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0ede8;
+}
+
+.toolbar {
+    -fx-padding: 5 0 5 0;
+}
+
+.status {
+    -fx-text-fill: #c1bdb6;
+}
+
+.button {
+    -fx-background-color: #8c5b3e;
+    -fx-text-fill: #ffffff;
+}
+
+.table-view {
+    -fx-background-color: #2b2e34;
+    -fx-border-color: #3b3f46;
+}
+
+.chart {
+    -fx-background-color: #2b2e34;
+    -fx-border-color: #3b3f46;
+}
+
+.dialog-pane {
+    -fx-background-color: #1e1f22;
+    -fx-text-fill: #e8e6e3;
+}
