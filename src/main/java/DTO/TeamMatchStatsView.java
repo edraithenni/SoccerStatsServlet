@@ -1,9 +1,10 @@
 package DTO;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public class TeamMatchStatsView {
+public class TeamMatchStatsView implements Serializable {
     private int matchId;
     private int seasonId;
     private LocalDate matchDate;

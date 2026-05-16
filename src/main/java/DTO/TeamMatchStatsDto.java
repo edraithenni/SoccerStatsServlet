@@ -1,8 +1,9 @@
 package DTO;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
-public class TeamMatchStatsDto {
+public class TeamMatchStatsDto implements Serializable {
     private int matchId;
     private int teamId;
     private BigDecimal possessionPercent;

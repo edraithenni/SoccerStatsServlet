@@ -1,8 +1,9 @@
 package DTO;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class MatchEditData {
+public class MatchEditData implements Serializable {
     private int matchId;
     private int seasonId;
     private LocalDate matchDate;

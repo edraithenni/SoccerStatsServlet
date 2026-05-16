@@ -1,6 +1,8 @@
 package DTO;
 
-public class SeasonOption {
+import java.io.Serializable;
+
+public class SeasonOption implements Serializable {
     private int id;
     private String label;
 
