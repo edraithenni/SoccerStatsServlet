@@ -153,6 +153,8 @@ public class StatsServlet extends HttpServlet {
             }
             resp.sendRedirect(req.getContextPath() + "/stats");
             return;
+        } else if (("deletematch".equals(action))) {
+            statsService.deleteMatchWithStats(Integer.parseInt(req.getParameter("matchId")));
         }
         doGet(req, resp);
     }

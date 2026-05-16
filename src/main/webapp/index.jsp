@@ -74,7 +74,13 @@
                                href="${pageContext.request.contextPath}/stats?action=editform&id=${item.matchId}">
                                 Edit
                             </a>
-                            <button type="button" disabled>Delete</button>
+                            <form method="post" action="${pageContext.request.contextPath}/stats"
+                                  style="display:inline"
+                                  onsubmit="return confirm('Delete this match?')">
+                                <input type="hidden" name="action" value="deletematch">
+                                <input type="hidden" name="matchId" value="${item.matchId}">
+                                <button type="submit">Delete</button>
+                            </form>
                         </td>
                     </tr>
                 </c:forEach>
