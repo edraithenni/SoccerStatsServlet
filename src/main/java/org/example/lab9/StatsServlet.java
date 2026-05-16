@@ -6,11 +6,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-import DTO.AddMatchInput;
-import DTO.MatchEditData;
-import DTO.SeasonOption;
-import DTO.TeamMatchStatsDto;
-import DTO.TeamMatchStatsView;
+import DTO.*;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -29,48 +25,50 @@ public class StatsServlet extends HttpServlet {
     public void doGet(HttpServletRequest req, HttpServletResponse resp)  throws ServletException, IOException {
         String action = req.getParameter("action");
 
+        HttpSession session = req.getSession();
+        SearchState search = (SearchState) session.getAttribute("searchState");
+        if (search == null) {
+            search = new SearchState();
+            session.setAttribute("searchState", search);
+        }
+
         req.setAttribute("pageInitialized", true);
         req.setAttribute("teams", statsService.getAllTeamNames());
-        req.setAttribute("selectedTeam", req.getParameter("team"));
-        req.setAttribute("selectedStart", req.getParameter("start"));
-        req.setAttribute("selectedEnd", req.getParameter("end"));
 
         if ("addform".equals(action) || "editform".equals(action)) {
+            req.setAttribute("seasons", statsService.getSeasonOptions());
             if ("editform".equals(action)) {
                 String idParam = req.getParameter("id");
                 if (idParam != null) {
-                    int matchId = Integer.parseInt(idParam);
-                    statsService.getMatchEditData(matchId)
+                    statsService.getMatchEditData(Integer.parseInt(idParam))
                             .ifPresent(data -> req.setAttribute("editData", data));
                 }
             }
-            req.setAttribute("seasons", statsService.getSeasonOptions());
             req.getRequestDispatcher("/add_match.jsp").forward(req, resp);
             return;
         }
 
         if ("load".equals(action)) {
-            String team = req.getParameter("team");
-            String startStr = req.getParameter("start");
-            String endStr = req.getParameter("end");
+            search.setTeam(req.getParameter("team"));
+            search.setStart(req.getParameter("start"));
+            search.setEnd(req.getParameter("end"));
+        }
+        req.setAttribute("selectedTeam", search.getTeam());
+        req.setAttribute("selectedStart", search.getStart());
+        req.setAttribute("selectedEnd", search.getEnd());
 
-            if (team == null || team.isBlank() || startStr == null || startStr.isBlank() || endStr == null || endStr.isBlank()) {
-                req.setAttribute("statusMessage", "Select team and both dates.");
-            } else {
-                LocalDate start = LocalDate.parse(startStr);
-                LocalDate end = LocalDate.parse(endStr);
-
-                if (end.isBefore(start)) {
-                    req.setAttribute("statusMessage", "End date must be after start date.");
-                    req.getRequestDispatcher("/index.jsp").forward(req, resp);
-                    return;
-                }
-
-                List<TeamMatchStatsView> stats = statsService.getTeamStatsByPeriod(team, start, end);
+        if (search.isComplete()) {
+            LocalDate start = LocalDate.parse(search.getStart());
+            LocalDate end = LocalDate.parse(search.getEnd());
+            if (!end.isBefore(start)) {
+                List<TeamMatchStatsView> stats =
+                        statsService.getTeamStatsByPeriod(search.getTeam(), start, end);
                 req.setAttribute("stats", stats);
-                req.setAttribute("statusMessage", stats.isEmpty() ? "No results." : "Loaded " + stats.size() + " matches.");
+                req.setAttribute("statusMessage",
+                        stats.isEmpty() ? "No results." : "Loaded " + stats.size() + " matches.");
             }
         }
+
         req.getRequestDispatcher("/index.jsp").forward(req, resp);
     }
 
