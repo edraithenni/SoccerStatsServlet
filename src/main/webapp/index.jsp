@@ -70,7 +70,10 @@
                         <td>${item.possessionPercent}</td>
                         <td>${item.competitionName} ${item.seasonYearStart}/${item.seasonYearEnd}</td>
                         <td class="options-cell">
-                            <a class="button-link" href="${pageContext.request.contextPath}/stats?action=editform&id=${item.matchId}">Edit</a>
+                            <a class="button-link"
+                               href="${pageContext.request.contextPath}/stats?action=editform&id=${item.matchId}">
+                                Edit
+                            </a>
                             <button type="button" disabled>Delete</button>
                         </td>
                     </tr>

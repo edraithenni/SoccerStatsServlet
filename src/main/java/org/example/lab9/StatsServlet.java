@@ -36,6 +36,14 @@ public class StatsServlet extends HttpServlet {
         req.setAttribute("selectedEnd", req.getParameter("end"));
 
         if ("addform".equals(action) || "editform".equals(action)) {
+            if ("editform".equals(action)) {
+                String idParam = req.getParameter("id");
+                if (idParam != null) {
+                    int matchId = Integer.parseInt(idParam);
+                    statsService.getMatchEditData(matchId)
+                            .ifPresent(data -> req.setAttribute("editData", data));
+                }
+            }
             req.setAttribute("seasons", statsService.getSeasonOptions());
             req.getRequestDispatcher("/add_match.jsp").forward(req, resp);
             return;

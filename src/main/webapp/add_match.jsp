@@ -22,21 +22,29 @@
             <select id="seasonId" name="seasonId">
                 <option value="">Season</option>
                 <c:forEach var="season" items="${seasons}">
-                    <option value="${season.id}">${season.label}</option>
+                    <option value="${season.id}"
+                        ${season.id == editData.seasonId ? 'selected' : ''}>
+                            ${season.label}
+                    </option>
                 </c:forEach>
             </select>
 
             <label for="matchDate">Match date</label>
-            <input id="matchDate" type="date" name="matchDate">
+            <input id="matchDate" type="date" name="matchDate"
+                   value="${editData.matchDate}">
 
             <label for="stadium">Stadium</label>
-            <input id="stadium" type="text" name="stadium" placeholder="Stadium">
+            <input id="stadium" type="text" name="stadium"
+                   value="${editData.stadium}" placeholder="Stadium">
 
             <label for="homeTeamId">Home team</label>
             <select id="homeTeamId" name="homeTeamId">
                 <option value="">Home team</option>
                 <c:forEach var="teamItem" items="${teams}">
-                    <option value="${teamItem}">${teamItem}</option>
+                    <option value="${teamItem}"
+                        ${teamItem == editData.homeTeamName ? 'selected' : ''}>
+                            ${teamItem}
+                    </option>
                 </c:forEach>
             </select>
 
@@ -44,63 +52,82 @@
             <select id="awayTeamId" name="awayTeamId">
                 <option value="">Away team</option>
                 <c:forEach var="teamItem" items="${teams}">
-                    <option value="${teamItem}">${teamItem}</option>
+                    <option value="${teamItem}"
+                        ${teamItem == editData.awayTeamName ? 'selected' : ''}>
+                            ${teamItem}
+                    </option>
                 </c:forEach>
             </select>
 
             <label for="homeScore">Home score</label>
-            <input id="homeScore" type="number" name="homeScore" placeholder="Home score">
+            <input id="homeScore" type="number" name="homeScore"
+                   value="${editData.homeScore}" placeholder="Home score">
 
             <label for="awayScore">Away score</label>
-            <input id="awayScore" type="number" name="awayScore" placeholder="Away score">
+            <input id="awayScore" type="number" name="awayScore"
+                   value="${editData.awayScore}" placeholder="Away score">
 
             <div class="section-label">Home stats</div>
             <div></div>
 
             <label for="homePossession">Possession %</label>
-            <input id="homePossession" type="text" name="homePossession" placeholder="Possession %">
+            <input id="homePossession" type="text" name="homePossession"
+                   value="${editData.homeStats.possessionPercent}" placeholder="Possession %">
 
             <label for="homeShots">Shots</label>
-            <input id="homeShots" type="number" name="homeShots" placeholder="Shots">
+            <input id="homeShots" type="number" name="homeShots"
+                   value="${editData.homeStats.shots}" placeholder="Shots">
 
             <label for="homeShotsOnTarget">Shots on target</label>
-            <input id="homeShotsOnTarget" type="number" name="homeShotsOnTarget" placeholder="Shots on target">
+            <input id="homeShotsOnTarget" type="number" name="homeShotsOnTarget"
+                   value="${editData.homeStats.shotsOnTarget}" placeholder="Shots on target">
 
             <label for="homeCorners">Corners</label>
-            <input id="homeCorners" type="number" name="homeCorners" placeholder="Corners">
+            <input id="homeCorners" type="number" name="homeCorners"
+                   value="${editData.homeStats.corners}" placeholder="Corners">
 
             <label for="homeFouls">Fouls</label>
-            <input id="homeFouls" type="number" name="homeFouls" placeholder="Fouls">
+            <input id="homeFouls" type="number" name="homeFouls"
+                   value="${editData.homeStats.fouls}" placeholder="Fouls">
 
             <label for="homeYellowCards">Yellow cards</label>
-            <input id="homeYellowCards" type="number" name="homeYellowCards" placeholder="Yellow cards">
+            <input id="homeYellowCards" type="number" name="homeYellowCards"
+                   value="${editData.homeStats.yellowCards}" placeholder="Yellow cards">
 
             <label for="homeRedCards">Red cards</label>
-            <input id="homeRedCards" type="number" name="homeRedCards" placeholder="Red cards">
+            <input id="homeRedCards" type="number" name="homeRedCards"
+                   value="${editData.homeStats.redCards}" placeholder="Red cards">
 
             <div class="section-label">Away stats</div>
             <div></div>
 
             <label for="awayPossession">Possession %</label>
-            <input id="awayPossession" type="text" name="awayPossession" placeholder="Possession %">
+            <input id="awayPossession" type="text" name="awayPossession"
+                   value="${editData.awayStats.possessionPercent}" placeholder="Possession %">
 
             <label for="awayShots">Shots</label>
-            <input id="awayShots" type="number" name="awayShots" placeholder="Shots">
+            <input id="awayShots" type="number" name="awayShots"
+                   value="${editData.awayStats.shots}" placeholder="Shots">
 
             <label for="awayShotsOnTarget">Shots on target</label>
-            <input id="awayShotsOnTarget" type="number" name="awayShotsOnTarget" placeholder="Shots on target">
+            <input id="awayShotsOnTarget" type="number" name="awayShotsOnTarget"
+                   value="${editData.awayStats.shotsOnTarget}" placeholder="Shots on target">
 
             <label for="awayCorners">Corners</label>
-            <input id="awayCorners" type="number" name="awayCorners" placeholder="Corners">
+            <input id="awayCorners" type="number" name="awayCorners"
+                   value="${editData.awayStats.corners}" placeholder="Corners">
 
             <label for="awayFouls">Fouls</label>
-            <input id="awayFouls" type="number" name="awayFouls" placeholder="Fouls">
+            <input id="awayFouls" type="number" name="awayFouls"
+                   value="${editData.awayStats.fouls}" placeholder="Fouls">
 
             <label for="awayYellowCards">Yellow cards</label>
-            <input id="awayYellowCards" type="number" name="awayYellowCards" placeholder="Yellow cards">
+            <input id="awayYellowCards" type="number" name="awayYellowCards"
+                   value="${editData.awayStats.yellowCards}" placeholder="Yellow cards">
 
             <label for="awayRedCards">Red cards</label>
-            <input id="awayRedCards" type="number" name="awayRedCards" placeholder="Red cards">
+            <input id="awayRedCards" type="number" name="awayRedCards"
+                   value="${editData.awayStats.redCards}" placeholder="Red cards">
         </div>
 
         <div class="status"></div>
